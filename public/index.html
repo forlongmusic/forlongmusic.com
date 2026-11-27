@@ -10,11 +10,14 @@
   <title>forlong music</title>
 
   <!-- Epsy Sans is loaded from style.css (@font-face) -->
-  <link rel="stylesheet" href="style.css">
+  <!-- The ?v= number makes browsers (like Instagram's) fetch fresh copies.
+       After editing style.css, ipod.js, ipod.css or glitter.js, change the
+       number on every page (today's date works, e.g. ?v=20261201). -->
+  <link rel="stylesheet" href="style.css?v=20261127">
 
   <!-- Floating iPod mini music player. Songs are listed at the top of ipod/ipod.js -->
-  <link rel="stylesheet" href="ipod/ipod.css">
-  <script src="ipod/ipod.js" defer></script>
+  <link rel="stylesheet" href="ipod/ipod.css?v=20261127">
+  <script src="ipod/ipod.js?v=20261127" defer></script>
 
   <!-- Add TailwindCSS, must be added to every page -->
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
