@@ -360,6 +360,35 @@ html {
   transform: rotate(-3deg);
 }
 
+/* a photo that fades back and forth between two images.
+   The second image sits on top of the first and fades in and out.
+   Change 7s to make the cycle faster or slower. */
+.swap {
+  position: relative;
+}
+
+.swap img+img {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  width: calc(100% - 16px);
+  opacity: 0;
+  animation: swap-fade 7s ease-in-out infinite;
+}
+
+@keyframes swap-fade {
+  0%, 40% { opacity: 0; }
+  50%, 90% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* people who turn off motion in their settings just see the first photo */
+@media (prefers-reduced-motion: reduce) {
+  .swap img+img {
+    animation: none;
+  }
+}
+
 /* keeps the last photo inside the section */
 .about::after {
   content: "";
