@@ -140,6 +140,34 @@ body::before {
 }
 
 
+/* social icons at the top of the home page */
+.icons img {
+  display: block;
+  width: 32px;
+  height: 32px;
+}
+
+/* Spotify and Apple Music (the middle two) are a bit bigger */
+.icons img.big {
+  width: 36px;
+  height: 36px;
+}
+
+/* the page links at the bottom of the home page */
+.bottom-nav {
+  margin-top: 20px;
+  padding: 10px 0 0;
+  border-top: 2px dashed var(--sky);
+  border-bottom: none;
+}
+
+/* no second dashed line under the bottom links */
+.bottom-nav+.buttons {
+  margin-top: 0;
+  border-top: none;
+}
+
+
 /* ======================================================
    6. HEADINGS, TEXT & LINKS
    ====================================================== */
@@ -306,6 +334,41 @@ a:hover {
 
 
 /* ======================================================
+   9b. ABOUT  (home page section with photos beside the text)
+   ====================================================== */
+html {
+  scroll-behavior: smooth;
+}
+
+#about {
+  margin-top: 28px;
+  padding-top: 12px;
+  border-top: 2px dashed var(--sky);
+  scroll-margin-top: 16px;
+}
+
+/* text wraps around the photo; it floats right unless "left" is added */
+.about-photo {
+  float: right;
+  width: 44%;
+  margin: 6px 0 14px 20px;
+}
+
+.about-photo.left {
+  float: left;
+  margin: 6px 20px 14px 0;
+  transform: rotate(-3deg);
+}
+
+/* keeps the last photo inside the section */
+.about::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+
+
+/* ======================================================
    10. BUTTON WALL
    ====================================================== */
 .buttons {
@@ -351,6 +414,14 @@ a:hover {
   .snapshot {
     flex: none;
     width: 60%;
+  }
+
+  /* about photos stop floating and sit between paragraphs */
+  .about-photo,
+  .about-photo.left {
+    float: none;
+    width: 70%;
+    margin: 18px auto;
   }
 
   /* gallery: two per row on phones */

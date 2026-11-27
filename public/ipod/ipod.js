@@ -15,6 +15,12 @@
 
 const SONGS = [
   {
+    name: "yesterday's clothes",
+    artist: "forlong",
+    album: "yesterday's clothes",
+    audio: "https://cdn.jsdelivr.net/gh/forlongmusic/forlongmusic.com@main/public/audio/yesterdays-clothes.m4a"
+  },
+  {
     name: "Dandelion",
     artist: "forlong",
     album: "dandelion",
@@ -216,9 +222,18 @@ const SONGS = [
   }
 
   /* ---------- playback ---------- */
+  // On a local preview (Live Server etc.), play files from this folder
+  // instead of the CDN, so new songs work before they are pushed.
+  const SCRIPT_URL = (document.currentScript && document.currentScript.src) || location.href;
+  const IS_LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || location.protocol === "file:";
+  function songSrc(url) {
+    const m = IS_LOCAL && url.match(/\/public\/audio\/(.+)$/);
+    return m ? new URL("../audio/" + m[1], SCRIPT_URL).href : url;
+  }
+
   function load(i, autoplay) {
     index = (i + SONGS.length) % SONGS.length;
-    audio.src = SONGS[index].audio;
+    audio.src = songSrc(SONGS[index].audio);
     renderNow();
     if (autoplay) play();
   }
