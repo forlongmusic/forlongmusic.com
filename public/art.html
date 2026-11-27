@@ -11,6 +11,9 @@
 
   <!-- Add TailwindCSS, must be added to every page -->
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <!-- Snow globe glitter in the main box. Settings are at the top of glitter.js -->
+  <script src="glitter.js" defer></script>
 </head>
 
 <body
@@ -24,7 +27,7 @@
 
 
   <div
-    class="max-w-2xl mx-auto p-5 bg-slate-100/90 border-3 border-sky-200 outline-2 outline-dashed outline-cyan-300 outline-offset-4 shadow-xl shadow-indigo-500/60 -mt-[50%]">
+    class="glitter-box max-w-2xl mx-auto p-5 bg-slate-100/90 border-3 border-sky-200 outline-2 outline-dashed outline-cyan-300 outline-offset-4 shadow-xl shadow-indigo-500/60 -mt-[50%]">
 
     <nav class="nav">
       <a href="https://www.instagram.com/forlongmusic?psln=MXBtYzBkdXJiaWFvaw%3D%3D&utm_source=qr" title="my ig">
@@ -33,7 +36,7 @@
       <span>
         [<a href="index.html">home</a>]
         [<a href="about.html">about</a>]
-        [<a href="merch.html">art</a>]
+        [<a href="art.html">art</a>]
       </span>
       <a href="https://youtube.com/@forlongmusic" title="my yt">
         <img src="images/yt.png" alt="youtube" width="48" height="48">
@@ -49,6 +52,18 @@
          ================================================== -->
     <section class="art">
       <h1>art</h1>
+
+      <!-- Drawings (centered row) -->
+      <div class="gallery center">
+        <figure class="snapshot">
+          <img class="portrait" src="images/LilMonz.jpeg" alt="ink drawing of Monica as a little doll with long wavy hair and glasses" loading="lazy">
+          <figcaption>monica</figcaption>
+        </figure>
+        <figure class="snapshot">
+          <img class="portrait" src="images/LilEzra.jpeg" alt="ink drawing of Ezra as a little doll in a lightning bolt t-shirt" loading="lazy">
+          <figcaption>ezra</figcaption>
+        </figure>
+      </div>
 
       <!-- Portrait photos (3:4) -->
       <div class="gallery">

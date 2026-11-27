@@ -231,6 +231,11 @@ a:hover {
   gap: 20px;
 }
 
+/* a row with fewer than three pieces, centered */
+.gallery.center {
+  justify-content: center;
+}
+
 .gallery+.gallery {
   margin-top: 20px;
 }
@@ -268,7 +273,8 @@ a:hover {
   margin-top: 24px;
 }
 
-.contact a {
+.contact a,
+a.sky-link {
   color: var(--sky);
 }
 
@@ -458,4 +464,19 @@ html {
     flex: 0 0 calc((100% - 20px) / 2);
     width: auto;
   }
+}
+
+/* ======================================================
+   12. SNOW GLOBE GLITTER  (art page, see glitter.js)
+   ====================================================== */
+.glitter-box {
+  position: relative;
+}
+
+.glitter-canvas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  /* clicks go through to the art */
+  z-index: 5;
 }
